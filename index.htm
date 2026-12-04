@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sorry</title>
+
+<style>
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffe4e9;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 50px;
+}
+
+img {
+  max-width: 300px;
+}
+
+.text {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.yes-btn {
+  margin-top: 30px;
+  cursor: pointer;
+  width: 120px;
+}
+
+.no-btn {
+  position: absolute;
+  cursor: pointer;
+  width: 120px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="images/angry.jpg">
+
+<div class="text">
+I'm really sorry... Please forgive me 🥺
+</div>
+
+<!-- YES BUTTON -->
+<img src="images/yes.png" class="yes-btn" onclick="goToNext()">
+
+</div>
+
+<!-- NO BUTTON -->
+<img src="images/no.png" class="no-btn" id="noButton">
+
+<script>
+
+// YES BUTTON LINK
+function goToNext() {
+  window.location.href = "happy.htm";
+}
+
+// NO BUTTON FLOAT
+const noBtn = document.getElementById("noButton");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton() {
+  const x = Math.random() * (window.innerWidth - 150);
+  const y = Math.random() * (window.innerHeight - 150);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+</script>
+
+</body>
+</html>
